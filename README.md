@@ -1,4 +1,4 @@
-# Raspberry Pi Camera Kiosk
+# Raspberry Pi Camera Kiosk 
 
 System bezobsługowego podglądu kamer IP na Raspberry Pi oparty na serwerze strumieni `go2rtc` oraz przeglądarce Chromium w trybie Kiosk.
 
