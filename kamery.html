@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Podgląd Kamer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; background: #000; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+  iframe { width: 100vw; height: 100vh; border: none; display: block; }
+</style>
+</head>
+<body>
+  <iframe id="player" src="http://127.0.0.1:1984/stream.html?src=kamera1_obiektyw1&mode=mse&buffer=0.2&latency=0&style=html,body{margin:0;padding:0;overflow:hidden;}video{object-fit:cover;height:100vh;}"></iframe>
+
+<script>
+  let currentCam = "kamera1_obiektyw1";
+  const player = document.getElementById('player');
+
+  function zmienKamere(nazwa) {
+      if (currentCam === nazwa) return;
+      currentCam = nazwa;
+      player.src = "http://127.0.0.1:1984/stream.html?src=" + nazwa + "&mode=mse&buffer=0.2&latency=0&style=html,body{margin:0;padding:0;overflow:hidden;}video{object-fit:cover;height:100vh;}";
+  }
+
+  window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'a' || k === '1') zmienKamere('kamera1_obiektyw1');
+      if (k === 'b' || k === '2') zmienKamere('kamera1_obiektyw2');
+      if (k === 'c' || k === '3') zmienKamere('kamera2_obiektyw1');
+      if (k === 'd' || k === '4') zmienKamere('kamera2_obiektyw2');
+  });
+
+  setTimeout(() => {
+      window.location.reload();
+  }, 21600000);
+</script>
+</body>
+</html>
